@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food & Nutrition - GymAtlas</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #eee;
+      text-align: center;
+    }
+    header {
+      background: #222;
+      padding: 20px;
+    }
+    header h1 {
+      color: #ffcc00;
+      margin: 0;
+    }
+    .search-bar {
+      margin: 20px auto;
+      max-width: 500px;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    table {
+      width: 95%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: #1a1a1a;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #333;
+      font-size: 0.95rem;
+    }
+    th {
+      background: #333;
+      color: #ff9900;
+    }
+    tr:hover {
+      background: #222;
+    }
+    footer {
+      margin-top: 30px;
+      padding: 15px;
+      background: #222;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍎 Food & Nutrition Database</h1>
+    <p>Search for gym foods and check their macros (per 100g)</p>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="🔍 Search for a food (e.g., Chicken, Rice, Oats)">
+  </div>
+
+  <table id="foodTable">
+    <thead>
+      <tr>
+        <th>Food</th>
+        <th>Calories</th>
+        <th>Protein (g)</th>
+        <th>Carbs (g)</th>
+        <th>Fats (g)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- PROTEINS -->
+      <tr><td>Chicken Breast</td><td>165</td><td>31</td><td>0</td><td>3.6</td></tr>
+      <tr><td>Eggs</td><td>155</td><td>13</td><td>1.1</td><td>11</td></tr>
+      <tr><td>Turkey Breast</td><td>135</td><td>30</td><td>0</td><td>1</td></tr>
+      <tr><td>Salmon</td><td>208</td><td>20</td><td>0</td><td>13</td></tr>
+      <tr><td>Tuna</td><td>132</td><td>28</td><td>0</td><td>1</td></tr>
+      <tr><td>Mackerel</td><td>205</td><td>19</td><td>0</td><td>13</td></tr>
+      <tr><td>Cod</td><td>82</td><td>18</td><td>0</td><td>0.7</td></tr>
+      <tr><td>Shrimp</td><td>99</td><td>24</td><td>0.2</td><td>0.3</td></tr>
+      <tr><td>Lean Beef</td><td>250</td><td>26</td><td>0</td><td>15</td></tr>
+      <tr><td>Lamb</td><td>294</td><td>25</td><td>0</td><td>21</td></tr>
+      <tr><td>Paneer</td><td>265</td><td>18</td><td>1.2</td><td>20</td></tr>
+      <tr><td>Tofu</td><td>144</td><td>15</td><td>3.9</td><td>8</td></tr>
+      <tr><td>Lentils</td><td>116</td><td>9</td><td>20</td><td>0.4</td></tr>
+      <tr><td>Chickpeas</td><td>164</td><td>9</td><td>27</td><td>2.6</td></tr>
+      <tr><td>Kidney Beans</td><td>127</td><td>9</td><td>22</td><td>0.5</td></tr>
+      <tr><td>Black Beans</td><td>132</td><td>9</td><td>23</td><td>0.9</td></tr>
+      <tr><td>Edamame</td><td>121</td><td>11</td><td>9</td><td>5</td></tr>
+      <tr><td>Whey Protein</td><td>400</td><td>80</td><td>10</td><td>7</td></tr>
+      <tr><td>Casein Protein</td><td>360</td><td>77</td><td>6</td><td>3</td></tr>
+      <tr><td>Pea Protein</td><td>380</td><td>75</td><td>6</td><td>5</td></tr>
+
+      <!-- CARBS -->
+      <tr><td>Rice (White)</td><td>130</td><td>2.7</td><td>28</td><td>0.3</td></tr>
+      <tr><td>Brown Rice</td><td>123</td><td>2.6</td><td>25</td><td>1</td></tr>
+      <tr><td>Oats</td><td>389</td><td>17</td><td>66</td><td>7</td></tr>
+      <tr><td>Sweet Potato</td><td>86</td><td>1.6</td><td>20</td><td>0.1</td></tr>
+      <tr><td>Quinoa</td><td>120</td><td>4.1</td><td>21</td><td>1.9</td></tr>
+      <tr><td>Barley</td><td>354</td><td>12</td><td>73</td><td>2.3</td></tr>
+      <tr><td>Millet</td><td>378</td><td>11</td><td>72</td><td>4.2</td></tr>
+      <tr><td>Bulgur</td><td>342</td><td>12</td><td>76</td><td>1.3</td></tr>
+      <tr><td>Couscous</td><td>112</td><td>3.8</td><td>23</td><td>0.2</td></tr>
+      <tr><td>Pasta</td><td>131</td><td>5</td><td>25</td><td>1.1</td></tr>
+      <tr><td>Whole Wheat Bread</td><td>247</td><td>13</td><td>41</td><td>4.2</td></tr>
+      <tr><td>Brown Bread</td><td>250</td><td>12</td><td>43</td><td>3.5</td></tr>
+      <tr><td>Banana</td><td>89</td><td>1.1</td><td>23</td><td>0.3</td></tr>
+      <tr><td>Apple</td><td>52</td><td>0.3</td><td>14</td><td>0.2</td></tr>
+      <tr><td>Mango</td><td>60</td><td>0.8</td><td>15</td><td>0.4</td></tr>
+      <tr><td>Watermelon</td><td>30</td><td>0.6</td><td>8</td><td>0.2</td></tr>
+      <tr><td>Pineapple</td><td>50</td><td>0.5</td><td>13</td><td>0.1</td></tr>
+      <tr><td>Strawberries</td><td>32</td><td>0.7</td><td>7.7</td><td>0.3</td></tr>
+      <tr><td>Blueberries</td><td>57</td><td>0.7</td><td>14</td><td>0.3</td></tr>
+      <tr><td>Grapes</td><td>69</td><td>0.7</td><td>18</td><td>0.2</td></tr>
+
+      <!-- FATS -->
+      <tr><td>Almonds</td><td>579</td><td>21</td><td>22</td><td>50</td></tr>
+      <tr><td>Walnuts</td><td>654</td><td>15</td><td>14</td><td>65</td></tr>
+      <tr><td>Cashews</td><td>553</td><td>18</td><td>30</td><td>44</td></tr>
+      <tr><td>Pistachios</td><td>562</td><td>20</td><td>28</td><td>45</td></tr>
+      <tr><td>Peanut Butter</td><td>588</td><td>25</td><td>20</td><td>50</td></tr>
+      <tr><td>Flax Seeds</td><td>534</td><td>18</td><td>29</td><td>42</td></tr>
+      <tr><td>Chia Seeds</td><td>486</td><td>17</td><td>42</td><td>31</td></tr>
+      <tr><td>Olive Oil</td><td>884</td><td>0</td><td>0</td><td>100</td></tr>
+      <tr><td>Coconut Oil</td><td>862</td><td>0</td><td>0</td><td>100</td></tr>
+      <tr><td>Avocado</td><td>160</td><td>2</td><td>9</td><td>15</td></tr>
+
+      <!-- DAIRY -->
+      <tr><td>Milk (Cow)</td><td>42</td><td>3.4</td><td>5</td><td>1</td></tr>
+      <tr><td>Skimmed Milk</td><td>34</td><td>3.4</td><td>5</td><td>0.1</td></tr>
+      <tr><td>Greek Yogurt</td><td>59</td><td>10</td><td>3.6</td><td>0.4</td></tr>
+      <tr><td>Cottage Cheese</td><td>98</td><td>11</td><td>3.4</td><td>4.3</td></tr>
+      <tr><td>Cheddar Cheese</td><td>402</td><td>25</td><td>1.3</td><td>33</td></tr>
+      <tr><td>Soy Milk</td><td>54</td><td>3.3</td><td>6</td><td>1.6</td></tr>
+
+      <!-- VEGGIES -->
+      <tr><td>Spinach</td><td>23</td><td>2.9</td><td>3.6</td><td>0.4</td></tr>
+      <tr><td>Broccoli</td><td>34</td><td>2.8</td><td>7</td><td>0.4</td></tr>
+      <tr><td>Carrots</td><td>41</td><td>1</td><td>10</td><td>0.2</td></tr>
+      <tr><td>Kale</td><td>49</td><td>4.3</td><td>9</td><td>0.9</td></tr>
+      <tr><td>Peas</td><td>81</td><td>5</td><td>14</td><td>0.4</td></tr>
+      <tr><td>Cauliflower</td><td>25</td><td>2</td><td>5</td><td>0.3</td></tr>
+      <tr><td>Zucchini</td><td>17</td><td>1.2</td><td>3.1</td><td>0.3</td></tr>
+      <tr><td>Mushrooms</td><td>22</td><td>3.1</td><td>3.3</td><td>0.3</td></tr>
+      <tr><td>Asparagus</td><td>20</td><td>2.2</td><td>3.9</td><td>0.1</td></tr>
+      <tr><td>Cabbage</td><td>25</td><td>1.3</td><td>6</td><td>0.1</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    &copy; 2025 GymAtlas | Food & Nutrition for Athletes 💪
+  </footer>
+
+  <script>
+    // Search filter
+    document.getElementById("searchInput").addEventListener("keyup", function() {
+      let filter = this.value.toLowerCase();
+      let rows = document.querySelectorAll("#foodTable tbody tr");
+      rows.forEach(row => {
+        let text = row.textContent.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+      });
+    });
+  </script>
+
+</body>
+</html>

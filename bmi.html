@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BMI Calculator</title>
+  <style>
+    body {
+      background: url('https://fusiongyms.com/wp-content/uploads/2025/07/468409467_18276193003221646_7288596958892482254_n.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      color: white; text-align: center;
+    }
+    body::before {
+      content: ""; position: fixed; top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.8); z-index:-1;
+    }
+    h1 { color:#00ffd5; margin-top:20px; }
+    .card {
+      background: rgba(0,0,0,0.7);
+      display: inline-block;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 20px;
+      box-shadow: 0 0 15px rgba(0,255,213,0.5);
+      text-align: left;
+    }
+    label { display:block; margin-top:10px; }
+    input, select {
+      padding:8px; margin-top:5px;
+      border-radius:5px; border:none;
+      width: 200px;
+    }
+    button {
+      margin-top:15px;
+      padding:10px 20px;
+      background:linear-gradient(45deg,#00ffd5,#ff00ff);
+      border:none; border-radius:8px;
+      font-weight:bold; cursor:pointer; color:#111;
+    }
+    button:hover { background:linear-gradient(45deg,#ff6600,#ff00ff); color:white; }
+    .result {
+      margin-top:20px;
+      padding:15px;
+      border-radius:10px;
+      background:rgba(255,255,255,0.1);
+    }
+    /* Progress bar container */
+    .bar-container {
+      margin-top:15px;
+      width: 100%;
+      height: 20px;
+      background: #333;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: green;
+      text-align: center;
+      line-height: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      color: black;
+      transition: width 0.6s ease-in-out, background 0.6s;
+    }
+    /* Scale labels */
+    .scale {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+      font-size: 12px;
+    }
+    .scale span {
+      flex: 1;
+      text-align: center;
+      color: #ccc;
+    }
+    .u { color: #66ccff; }  /* Underweight */
+    .n { color: #00ff99; }  /* Normal */
+    .o { color: #ffcc00; }  /* Overweight */
+    .ob{ color: #ff3333; }  /* Obese */
+  </style>
+</head>
+<body>
+  <h1>📊 BMI Calculator</h1>
+
+  <div class="card">
+    <label>Gender:
+      <select id="gender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+    </label>
+
+    <label>Age:
+      <input type="number" id="age" placeholder="Enter age">
+    </label>
+
+    <label>Height (cm):
+      <input type="number" id="height" placeholder="Enter height">
+    </label>
+
+    <label>Weight (kg):
+      <input type="number" id="weight" placeholder="Enter weight">
+    </label>
+
+    <button onclick="calculateBMI()">Calculate</button>
+
+    <div id="output" class="result"></div>
+    <div class="bar-container">
+      <div id="bmiBar" class="bar"></div>
+    </div>
+    <div class="scale">
+      <span class="u">Underweight<br><18.5</span>
+      <span class="n">Normal<br>18.5-24.9</span>
+      <span class="o">Overweight<br>25-29.9</span>
+      <span class="ob">Obese<br>30+</span>
+    </div>
+  </div>
+
+  <script>
+    function calculateBMI(){
+      const gender = document.getElementById("gender").value;
+      const age = document.getElementById("age").value;
+      const height = document.getElementById("height").value;
+      const weight = document.getElementById("weight").value;
+
+      if(height==""||weight==""||age==""){
+        document.getElementById("output").innerHTML = "⚠️ Please fill all fields.";
+        return;
+      }
+
+      const h = height/100;
+      const bmi = (weight/(h*h)).toFixed(1);
+
+      let status = "";
+      let barColor = "green";
+      let barWidth = Math.min((bmi/40)*100, 100); // 40 = upper limit for bar
+
+      if(bmi < 18.5){ 
+        status = "Underweight ❗ – You may need more calories and strength training.";
+        barColor = "#66ccff";
+      } 
+      else if(bmi < 24.9){ 
+        status = "Normal ✅ – Great! Maintain with balanced diet & exercise.";
+        barColor = "#00ff99";
+      } 
+      else if(bmi < 29.9){ 
+        status = "Overweight ⚠️ – Focus on cardio, calorie control, and weight training.";
+        barColor = "#ffcc00";
+      } 
+      else { 
+        status = "Obese ❗❗ – High risk. A strict diet and consistent workout are needed.";
+        barColor = "#ff3333";
+      }
+
+      document.getElementById("output").innerHTML = 
+        `<h3>Your BMI: ${bmi}</h3>
+         <p>${status}</p>
+         <p><b>Gender:</b> ${gender}, <b>Age:</b> ${age}</p>`;
+
+      const bar = document.getElementById("bmiBar");
+      bar.style.width = barWidth + "%";
+      bar.style.background = barColor;
+      bar.innerText = bmi;
+    }
+  </script>
+</body>
+</html>

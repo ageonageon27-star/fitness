@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Protein Calculator</title>
+  <style>
+    body{background:url('https://fusiongyms.com/wp-content/uploads/2025/07/468409467_18276193003221646_7288596958892482254_n.jpg') no-repeat center center fixed;background-size:cover;font-family:Arial;color:white;text-align:center;}
+    body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:-1;}
+    h1{color:#00ffd5;margin-top:20px;}
+    .card{background:rgba(0,0,0,0.7);display:inline-block;padding:25px;border-radius:12px;margin-top:20px;box-shadow:0 0 15px rgba(0,255,213,0.5);text-align:left;}
+    label{display:block;margin-top:10px;}
+    input,select{padding:8px;margin-top:5px;border-radius:5px;border:none;width:200px;}
+    button{margin-top:15px;padding:10px 20px;background:linear-gradient(45deg,#00ffd5,#ff00ff);border:none;border-radius:8px;font-weight:bold;cursor:pointer;color:#111;}
+    button:hover{background:linear-gradient(45deg,#ff6600,#ff00ff);color:white;}
+    .result{margin-top:20px;padding:15px;border-radius:10px;background:rgba(255,255,255,0.1);}
+    .bar-container{margin-top:15px;width:100%;height:20px;background:#333;border-radius:10px;overflow:hidden;}
+    .bar{height:100%;width:0%;background:green;transition:width 0.6s ease-in-out,background 0.6s;}
+    .scale{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;}
+    .scale span{flex:1;text-align:center;color:#ccc;}
+    .loss{color:#66ccff;} .maintain{color:#00ff99;} .gain{color:#ffcc00;}
+  </style>
+</head>
+<body>
+  <h1>💪 Protein Calculator</h1>
+  <div class="card">
+    <label>Weight (kg): <input type="number" id="weight"></label>
+    <label>Goal:
+      <select id="goal">
+        <option value="1.2">Fat Loss</option>
+        <option value="1.6">Maintenance</option>
+        <option value="2.0">Muscle Gain</option>
+      </select>
+    </label>
+    <button onclick="calcProtein()">Calculate</button>
+    <div id="output" class="result"></div>
+    <div class="bar-container"><div id="proBar" class="bar"></div></div>
+    <div class="scale"><span class="loss">Fat Loss</span><span class="maintain">Maintain</span><span class="gain">Muscle Gain</span></div>
+  </div>
+  <script>
+    function calcProtein(){
+      const weight=+document.getElementById("weight").value;
+      const factor=+document.getElementById("goal").value;
+      if(!weight){document.getElementById("output").innerHTML="⚠️ Enter weight.";return;}
+      const protein=(weight*factor).toFixed(1);
+      document.getElementById("output").innerHTML=`<h3>Protein: ${protein} g/day</h3><p>Aim for about ${protein} grams of protein daily.</p>`;
+      const bar=document.getElementById("proBar");
+      bar.style.width=(factor/2.0*100)+"%"; 
+      if(factor==1.2) bar.style.background="#66ccff";
+      else if(factor==1.6) bar.style.background="#00ff99";
+      else bar.style.background="#ffcc00";
+    }
+  </script>
+</body>
+</html>

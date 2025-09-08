@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Workout Plan</title>
+  <style>
+    body {
+      background:url('https://fusiongyms.com/wp-content/uploads/2025/07/468409467_18276193003221646_7288596958892482254_n.jpg') no-repeat center center fixed;
+      background-size:cover; font-family:Arial; color:white; text-align:center;
+    }
+    body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:-1;}
+    h1{color:#00ffd5;margin-top:20px;}
+    .card{background:rgba(0,0,0,0.7);display:inline-block;padding:25px;border-radius:12px;margin-top:20px;box-shadow:0 0 15px rgba(0,255,213,0.5);text-align:left;max-width:600px;}
+    label{display:block;margin-top:10px;}
+    select{padding:8px;margin-top:5px;border-radius:5px;border:none;width:220px;}
+    button{margin-top:15px;padding:10px 20px;background:linear-gradient(45deg,#00ffd5,#ff00ff);border:none;border-radius:8px;font-weight:bold;cursor:pointer;color:#111;}
+    button:hover{background:linear-gradient(45deg,#ff6600,#ff00ff);color:white;}
+    .plan{margin-top:20px;}
+    .day{margin:10px 0;padding:10px;border-radius:8px;background:rgba(255,255,255,0.05);}
+    .day:nth-child(odd){background:rgba(0,255,200,0.1);}
+    .day strong{color:#00ffd5;}
+  </style>
+</head>
+<body>
+  <h1>📅 Weekly Workout Plan</h1>
+
+  <div class="card">
+    <label>Select Goal:
+      <select id="goal">
+        <option value="loss">Weight Loss</option>
+        <option value="gain">Muscle Gain</option>
+        <option value="fitness">General Fitness</option>
+      </select>
+    </label>
+    <button onclick="generatePlan()">Generate Plan</button>
+    <div id="output" class="plan"></div>
+  </div>
+
+  <script>
+    function generatePlan(){
+      const goal=document.getElementById("goal").value;
+      let plan={};
+
+      if(goal==="loss"){
+        plan={
+          "Monday":"Cardio (HIIT 30 mins) + Core",
+          "Tuesday":"Upper Body (Push-ups, Pull-ups, Shoulder Press)",
+          "Wednesday":"Cardio (Jogging/Running 40 mins)",
+          "Thursday":"Lower Body (Squats, Lunges, Calf Raises)",
+          "Friday":"Cardio (Cycling/Rowing 30 mins)",
+          "Saturday":"Full Body Circuit Training",
+          "Sunday":"Active Rest (Stretching/Yoga)"
+        };
+      }
+      else if(goal==="gain"){
+        plan={
+          "Monday":"Chest + Triceps (Bench, Dips, Pushdowns)",
+          "Tuesday":"Back + Biceps (Rows, Pull-ups, Curls)",
+          "Wednesday":"Legs (Squats, Deadlifts, Leg Press)",
+          "Thursday":"Shoulders + Abs (Military Press, Side Raises, Planks)",
+          "Friday":"Chest + Arms (Incline Bench, Curls, Extensions)",
+          "Saturday":"Legs + Core (Lunges, Leg Curls, Hanging Leg Raises)",
+          "Sunday":"Rest or Light Stretching"
+        };
+      }
+      else{
+        plan={
+          "Monday":"Full Body (Light Weights + Cardio 20 mins)",
+          "Tuesday":"Upper Body Strength",
+          "Wednesday":"Cardio (Swimming/Jogging)",
+          "Thursday":"Lower Body Strength",
+          "Friday":"Core + Mobility",
+          "Saturday":"Circuit Training (Mix of all)",
+          "Sunday":"Rest/Stretching"
+        };
+      }
+
+      let html="";
+      for(let day in plan){
+        html+=`<div class="day"><strong>${day}:</strong> ${plan[day]}</div>`;
+      }
+      document.getElementById("output").innerHTML=html;
+    }
+  </script>
+</body>
+</html>

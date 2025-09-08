@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Workout Plans - GymAtlas</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #eee;
+      text-align: center;
+    }
+    header {
+      background: #222;
+      padding: 20px;
+    }
+    header h1 {
+      color: #ffcc00;
+      margin: 0;
+    }
+    .plans {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .plan {
+      background: #1a1a1a;
+      margin: 20px 0;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: left;
+    }
+    .plan h2 {
+      margin-top: 0;
+      color: #ff9900;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    /* Custom Plan Form */
+    .custom-plan {
+      background: #1a1a1a;
+      margin: 30px 0;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: left;
+    }
+    .custom-plan h2 {
+      color: #ff9900;
+    }
+    .custom-plan input, .custom-plan textarea, .custom-plan button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+    }
+    .custom-plan button {
+      background: #ff6600;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .custom-plan button:hover {
+      background: #ff3300;
+    }
+    footer {
+      margin-top: 30px;
+      padding: 15px;
+      background: #222;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏋️ Workout Plans</h1>
+    <p>Choose from ready-made plans or create your own</p>
+  </header>
+
+  <div class="plans">
+
+    <!-- Pre-Made Plans -->
+    <div class="plan">
+      <h2>Beginner Plan (3 Days)</h2>
+      <ul>
+        <li>Day 1: Full Body (Squats, Push-Ups, Pull-Ups)</li>
+        <li>Day 2: Rest or Light Cardio</li>
+        <li>Day 3: Full Body (Lunges, Bench Press, Rows)</li>
+        <li>Day 4: Rest</li>
+        <li>Day 5: Full Body (Deadlifts, Shoulder Press, Plank)</li>
+      </ul>
+    </div>
+
+    <div class="plan">
+      <h2>Intermediate Push-Pull-Legs (6 Days)</h2>
+      <ul>
+        <li>Day 1: Push (Bench, OHP, Triceps Dips)</li>
+        <li>Day 2: Pull (Pull-Ups, Rows, Biceps Curls)</li>
+        <li>Day 3: Legs (Squats, Lunges, Calf Raises)</li>
+        <li>Day 4: Rest</li>
+        <li>Day 5: Push (Incline Bench, Lateral Raises, Skull Crushers)</li>
+        <li>Day 6: Pull (Deadlift, Pullovers, Hammer Curls)</li>
+        <li>Day 7: Legs (Front Squat, Leg Curl, Glute Bridge)</li>
+      </ul>
+    </div>
+
+    <div class="plan">
+      <h2>Fat Loss Plan</h2>
+      <ul>
+        <li>Day 1: HIIT + Core</li>
+        <li>Day 2: Upper Body Strength</li>
+        <li>Day 3: Cardio (Running / Cycling)</li>
+        <li>Day 4: Lower Body Strength</li>
+        <li>Day 5: HIIT + Core</li>
+        <li>Day 6: Active Recovery</li>
+      </ul>
+    </div>
+
+    <div class="plan">
+      <h2>Muscle Gain Plan</h2>
+      <ul>
+        <li>Day 1: Chest + Triceps</li>
+        <li>Day 2: Back + Biceps</li>
+        <li>Day 3: Legs + Shoulders</li>
+        <li>Day 4: Rest</li>
+        <li>Day 5: Repeat</li>
+      </ul>
+    </div>
+
+    <!-- Custom Plan Form -->
+    <div class="custom-plan">
+      <h2>✏️ Create Your Own Plan</h2>
+      <form id="planForm">
+        <input type="text" id="planName" placeholder="Plan Name (e.g., My Strength Plan)" required>
+        <textarea id="planDetails" rows="5" placeholder="Enter your exercises, sets, and reps here..." required></textarea>
+        <button type="submit">Save My Plan</button>
+      </form>
+      <div id="savedPlan"></div>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 GymAtlas | Customizable Workout Plans for All Levels 💪
+  </footer>
+
+  <script>
+    const form = document.getElementById("planForm");
+    const savedPlan = document.getElementById("savedPlan");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("planName").value;
+      const details = document.getElementById("planDetails").value;
+
+      savedPlan.innerHTML = `
+        <div class="plan">
+          <h2>${name}</h2>
+          <p>${details.replace(/\n/g, "<br>")}</p>
+        </div>
+      `;
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
